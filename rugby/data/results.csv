@@ -3657,4 +3657,35 @@ date,home_team,away_team,home_score,away_score,tournament,city,country,neutral,h
 2026-09-05,Japan,Canada,57,12,International Test Match,,,False,9.0,2.0
 2026-09-05,South Africa,New Zealand,29,24,International Test Match,Johannesburg,South Africa,False,3.0,4.0
 2026-09-05,Argentina,Australia,28,28,International Test Match,Mendoza,Argentina,False,4.0,3.0
-2026-09-12,South Africa,New Zealand,43,28,International Test Match,,,True,6,4
+2026-09-12,South Africa,New Zealand,43,28,International Test Match,,,True,6.0,4.0
+2026-09-19,Poland,Czech Republic,33,19,International Test Match,,,False,,
+2026-09-27,Australia,South Africa,42,38,International Test Match,Perth,Scotland,False,5,4
+2026-10-10,New Zealand,Australia,50,19,International Test Match,Auckland,New Zealand,False,7,3
+2026-10-17,Australia,New Zealand,21,43,International Test Match,Sydney,Australia,False,3,7
+2026-10-24,Japan,Fiji,28,34,International Test Match,Tokyo,Japan,False,4,4
+2026-11-06,Ireland,Argentina,42,12,Nations Championship,Dublin,Ireland,False,6,2
+2026-11-07,Italy,South Africa,7,66,Nations Championship,,,False,1,9
+2026-11-07,Scotland,New Zealand,21,43,Nations Championship,Edinburgh,Scotland,False,3,7
+2026-11-07,Wales,Japan,28,21,Nations Championship,Cardiff,Wales,False,4,3
+2026-11-07,France,Fiji,54,17,Nations Championship,Lyon,France,False,7,2
+2026-11-08,England,Australia,45,22,Nations Championship,London,England,False,7,3
+2026-11-13,France,South Africa,21,19,Nations Championship,Saint-Denis,Reunion,False,3,3
+2026-11-14,Italy,Argentina,14,19,Nations Championship,Genova,Italy,False,1,3
+2026-11-14,Wales,New Zealand,35,28,Nations Championship,Cardiff,Wales,False,5,4
+2026-11-14,England,Japan,78,15,Nations Championship,London,England,False,13,2
+2026-11-14,Ireland,Fiji,43,15,Nations Championship,Dublin,Ireland,False,7,2
+2026-11-15,Scotland,Australia,15,12,Nations Championship,Edinburgh,Scotland,False,2,2
+2026-11-21,England,New Zealand,37,12,Nations Championship,London,England,False,5,2
+2026-11-21,Scotland,Japan,67,5,Nations Championship,Edinburgh,Scotland,False,11,1
+2026-11-21,Ireland,South Africa,20,17,Nations Championship,Dublin,Ireland,False,3,2
+2026-11-21,Italy,Fiji,16,21,Nations Championship,Udine,Italy,False,1,3
+2026-11-21,France,Argentina,45,17,Nations Championship,Saint-Denis,Reunion,False,7,2
+2026-11-21,Wales,Australia,26,29,Nations Championship,Cardiff,Wales,False,4,4
+2026-11-21,Tunisia,Switzerland,25,14,International Test Match,,,False,,
+2026-11-24,Tunisia,Poland,22,7,International Test Match,,,False,,
+2026-11-27,Italy,Fiji,23,21,Nations Championship,London,England,False,2,3
+2026-11-27,Ireland,Australia,38,14,Nations Championship,London,England,False,5,2
+2026-11-28,Wales,Japan,40,10,Nations Championship,London,England,False,6,2
+2026-11-28,England,New Zealand,8,26,Nations Championship,London,England,False,1,2
+2026-11-29,Scotland,Argentina,26,34,Nations Championship,London,England,False,4,5
+2026-11-29,France,South Africa,40,34,Nations Championship,London,England,False,4,4

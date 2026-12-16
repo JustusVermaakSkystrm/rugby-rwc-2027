@@ -1,37 +1,37 @@
 date,group,home,away,status,score,p_home_win,p_draw,p_away_win,exp_home,exp_away,most_likely_score
-,A,Australia,New Zealand,upcoming,,0.2073,0.0174,0.7753,18.3,31.5,18-32
-,A,Australia,Chile,upcoming,,0.984,0.0022,0.0138,46.4,9.9,46-10
-,A,Australia,Hong Kong China,upcoming,,0.981,0.0026,0.0164,45.6,10.2,46-10
-,A,New Zealand,Chile,upcoming,,0.9939,0.001,0.0051,55.9,13.3,56-13
-,A,New Zealand,Hong Kong China,upcoming,,0.9949,0.0008,0.0043,54.3,10.7,54-11
-,A,Chile,Hong Kong China,upcoming,,0.5359,0.0236,0.4405,23.1,21.1,23-21
-,B,South Africa,Italy,upcoming,,0.9737,0.0034,0.0229,44.1,11.0,44-11
-,B,South Africa,Georgia,upcoming,,0.9974,0.0004,0.0022,57.4,10.0,57-10
-,B,South Africa,Romania,upcoming,,0.9989,0.0002,0.0009,61.6,9.4,62-9
-,B,Italy,Georgia,upcoming,,0.7641,0.0179,0.218,27.7,15.1,28-15
-,B,Italy,Romania,upcoming,,0.9549,0.0054,0.0398,43.0,14.0,43-14
-,B,Georgia,Romania,upcoming,,0.8357,0.0143,0.15,35.5,18.6,36-19
-,C,Argentina,Fiji,upcoming,,0.7929,0.0166,0.1905,34.7,20.4,35-20
-,C,Argentina,Canada,upcoming,,0.9983,0.0003,0.0014,59.6,9.7,60-10
-,C,Argentina,Spain,upcoming,,0.9343,0.0073,0.0584,39.8,13.9,40-14
-,C,Fiji,Canada,upcoming,,0.9868,0.0019,0.0113,48.1,10.3,48-10
-,C,Fiji,Spain,upcoming,,0.7252,0.0195,0.2553,30.0,19.4,30-19
-,C,Canada,Spain,upcoming,,0.1522,0.0144,0.8334,15.8,32.6,16-33
-,D,Ireland,Scotland,upcoming,,0.6982,0.0204,0.2814,32.0,22.8,32-23
-,D,Ireland,Uruguay,upcoming,,0.9875,0.0018,0.0107,51.7,13.5,52-14
-,D,Ireland,Portugal,upcoming,,0.991,0.0014,0.0077,53.2,13.0,53-13
-,D,Scotland,Uruguay,upcoming,,0.9782,0.0029,0.0189,44.8,10.4,45-10
-,D,Scotland,Portugal,upcoming,,0.9753,0.0032,0.0214,45.2,11.7,45-12
-,D,Uruguay,Portugal,upcoming,,0.5015,0.0237,0.4748,23.2,22.7,23-23
-,E,France,Japan,upcoming,,0.9729,0.0035,0.0236,43.3,10.5,43-10
-,E,France,Samoa,upcoming,,0.9908,0.0014,0.0078,52.6,12.5,53-13
-,E,France,United States,upcoming,,0.9944,0.0009,0.0047,55.6,12.4,56-12
-,E,Japan,Samoa,upcoming,,0.4539,0.0236,0.5224,23.1,24.6,23-25
-,E,Japan,United States,upcoming,,0.6351,0.0221,0.3428,29.6,23.3,30-23
-,E,Samoa,United States,upcoming,,0.7265,0.0194,0.254,30.4,19.8,30-20
-,F,England,Wales,upcoming,,0.8936,0.0105,0.0959,38.5,17.1,39-17
-,F,England,Tonga,upcoming,,0.9886,0.0017,0.0097,47.2,8.4,47-8
-,F,England,Zimbabwe,upcoming,,0.9943,0.0009,0.0048,55.9,12.9,56-13
-,F,Wales,Tonga,upcoming,,0.8703,0.0121,0.1176,34.9,15.5,35-15
-,F,Wales,Zimbabwe,upcoming,,0.9083,0.0094,0.0823,37.7,14.8,38-15
-,F,Tonga,Zimbabwe,upcoming,,0.7246,0.0195,0.2559,31.1,20.5,31-21
+,A,Australia,New Zealand,upcoming,,0.2029,0.0174,0.7797,22.7,36.0,23-36
+,A,Australia,Chile,upcoming,,0.9801,0.0027,0.0172,46.0,11.3,46-11
+,A,Australia,Hong Kong China,upcoming,,0.9853,0.0021,0.0126,47.2,10.4,47-10
+,A,New Zealand,Chile,upcoming,,0.9967,0.0006,0.0028,55.3,9.7,55-10
+,A,New Zealand,Hong Kong China,upcoming,,0.9975,0.0004,0.002,55.4,8.1,55-8
+,A,Chile,Hong Kong China,upcoming,,0.4117,0.0235,0.5647,20.7,23.9,21-24
+,B,South Africa,Italy,upcoming,,0.9658,0.0043,0.0299,40.7,10.0,41-10
+,B,South Africa,Georgia,upcoming,,0.9909,0.0014,0.0077,51.3,11.5,51-12
+,B,South Africa,Romania,upcoming,,0.9983,0.0003,0.0014,58.6,9.3,59-9
+,B,Italy,Georgia,upcoming,,0.7057,0.0204,0.2739,25.4,15.9,25-16
+,B,Italy,Romania,upcoming,,0.9857,0.002,0.0123,43.3,6.4,43-6
+,B,Georgia,Romania,upcoming,,0.8522,0.0135,0.1344,34.3,16.4,34-16
+,C,Argentina,Fiji,upcoming,,0.8375,0.0143,0.1482,33.5,16.6,33-17
+,C,Argentina,Canada,upcoming,,0.9992,0.0001,0.0006,60.7,7.5,61-8
+,C,Argentina,Spain,upcoming,,0.9411,0.0067,0.0521,43.2,16.6,43-17
+,C,Fiji,Canada,upcoming,,0.9888,0.0016,0.0095,48.8,10.3,49-10
+,C,Fiji,Spain,upcoming,,0.8224,0.0152,0.1624,31.5,15.7,32-16
+,C,Canada,Spain,upcoming,,0.1689,0.0156,0.8155,16.6,32.0,17-32
+,D,Ireland,Scotland,upcoming,,0.8127,0.0157,0.1716,34.9,19.6,35-20
+,D,Ireland,Uruguay,upcoming,,0.9963,0.0006,0.0031,53.5,8.5,54-8
+,D,Ireland,Portugal,upcoming,,0.9981,0.0003,0.0016,53.9,5.3,54-5
+,D,Scotland,Uruguay,upcoming,,0.9875,0.0018,0.0107,45.9,8.1,46-8
+,D,Scotland,Portugal,upcoming,,0.9938,0.001,0.0052,49.7,7.6,50-8
+,D,Uruguay,Portugal,upcoming,,0.5708,0.0235,0.4057,23.0,19.5,23-20
+,E,France,Japan,upcoming,,0.9918,0.0013,0.007,47.2,6.8,47-7
+,E,France,Samoa,upcoming,,0.9925,0.0012,0.0063,51.4,10.4,51-10
+,E,France,United States,upcoming,,0.9958,0.0007,0.0035,53.4,9.0,53-9
+,E,Japan,Samoa,upcoming,,0.7536,0.0186,0.2278,27.9,16.0,28-16
+,E,Japan,United States,upcoming,,0.8567,0.0132,0.1301,33.6,15.4,34-15
+,E,Samoa,United States,upcoming,,0.7606,0.0183,0.2212,30.8,18.5,31-18
+,F,England,Wales,upcoming,,0.8343,0.0145,0.1512,36.5,19.8,36-20
+,F,England,Tonga,upcoming,,0.9957,0.0007,0.0036,53.7,9.5,54-9
+,F,England,Zimbabwe,upcoming,,0.9964,0.0006,0.003,54.5,9.3,54-9
+,F,Wales,Tonga,upcoming,,0.904,0.0098,0.0861,41.5,19.3,42-19
+,F,Wales,Zimbabwe,upcoming,,0.8886,0.011,0.1004,34.0,13.2,34-13
+,F,Tonga,Zimbabwe,upcoming,,0.5837,0.0233,0.393,26.2,22.1,26-22
