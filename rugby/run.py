@@ -58,6 +58,10 @@ def cmd_update() -> None:
           f"{N_POOL_MATCHES} validated for simulation.")
 
 
+# Opening day of RWC 2027 (Australia, 1 Oct - 13 Nov 2027).
+RWC_START = "2027-10-01"
+
+
 def _refresh_official_results() -> dict:
     from .official import fetch_official_results
     teams = load_teams()
@@ -69,10 +73,17 @@ def _refresh_official_results() -> dict:
     fixtures = _rwc_fixtures(validated_only=False)
     by_pair = {frozenset((r.home_team, r.away_team)): r
                for r in fixtures.itertuples(index=False)}
+    # Only matches played during the tournament are RWC results. Two pool rivals
+    # also meet in ordinary tests (e.g. the Bledisloe Cup), and those must not
+    # be recorded as RWC pool results — a 2026-10-10 NZ-AUS test once was, which
+    # duplicated the match with no tournament and crashed training.
     rows = {(r["date"], r["home_team"], r["away_team"]): r
-            for r in existing.to_dict("records")} if not existing.empty else {}
+            for r in existing.to_dict("records")
+            if str(r["date"]) >= RWC_START} if not existing.empty else {}
     added = []
     for m in confirmed:
+        if (m.get("event_date") or "")[:10] < RWC_START:
+            continue
         fix = by_pair.get(frozenset((m["home"], m["away"])))
         if fix is None:
             continue
@@ -91,8 +102,9 @@ def _refresh_official_results() -> dict:
         if key not in rows or (rows[key]["home_score"], rows[key]["away_score"]) != (hs, as_):
             added.append(f"{fix.home_team} {hs}-{as_} {fix.away_team}")
         rows[key] = row
-    if rows:
-        pd.DataFrame(list(rows.values())).to_csv(path, index=False)
+    if rows or not existing.empty:
+        pd.DataFrame(list(rows.values()), columns=list(existing.columns) or None
+                     ).to_csv(path, index=False)
     if added:
         print(f"  official full-time results: {'; '.join(added)}")
     return {(r["date"], r["home_team"], r["away_team"]):

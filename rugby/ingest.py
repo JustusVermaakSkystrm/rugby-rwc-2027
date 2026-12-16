@@ -26,8 +26,15 @@ from .dataset import DATA_DIR
 
 RESULTS_PATH = DATA_DIR / "results.csv"
 UPCOMING_PATH = DATA_DIR / "upcoming_fixtures.csv"
+# ESPN's scoreboard accepts `dates=YYYYMMDD`, `YYYYMM` or `YYYY`. Since
+# ~2026-09 it answers HTTP 400 to the `YYYYMMDD-YYYYMMDD` range form, which
+# silently froze ingestion for three months — so windows are fetched one
+# calendar month at a time and filtered locally (see _fetch_window).
 SCOREBOARD_URL = ("https://site.api.espn.com/apis/site/v2/sports/rugby/"
-                  "{league}/scoreboard?dates={start}-{end}")
+                  "{league}/scoreboard?dates={period}")
+
+# Never look back further than this when catching up after an outage.
+MAX_CATCHUP_DAYS = 400
 
 # ESPN scoreboard league ids that carry men's international tests. 17567 is the
 # World Rugby Nations Championship — the July tours and the November (Autumn)
@@ -105,6 +112,45 @@ def _fetch(url: str, tries: int = 3) -> dict | None:
     return None
 
 
+def _months(start: date, end: date) -> list[str]:
+    """Every calendar month touched by [start, end], as YYYYMM strings."""
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        out.append(f"{y:04d}{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def _fetch_window(league: str, start: date, end: date) -> list[dict] | None:
+    """All scoreboard events for `league` dated within [start, end]
+    (inclusive), fetched month by month. None if every request failed, so
+    callers can tell "ESPN unreachable" from "no matches"."""
+    events, any_ok = [], False
+    lo, hi = start.isoformat(), end.isoformat()
+    for period in _months(start, end):
+        payload = _fetch(SCOREBOARD_URL.format(league=league, period=period))
+        if payload is None:
+            print(f"  ingest: fetch failed league {league} {period}")
+            continue
+        any_ok = True
+        for e in payload.get("events", []):
+            if lo <= (e.get("date") or "")[:10] <= hi:
+                events.append(e)
+    return events if any_ok else None
+
+
+def _catchup_days(default: int) -> int:
+    """Look back to just before the newest result on file, so an ingestion
+    outage longer than the normal window is backfilled automatically."""
+    try:
+        last = pd.to_datetime(pd.read_csv(RESULTS_PATH, usecols=["date"])["date"],
+                              errors="coerce").max().date()
+        gap = (date.today() - last).days + 3
+        return max(default, min(gap, MAX_CATCHUP_DAYS))
+    except Exception:
+        return default
+
+
 def _parse_event(e: dict, league_name: str) -> dict | None:
     comps = e.get("competitions") or []
     if not comps:
@@ -145,16 +191,19 @@ def _parse_event(e: dict, league_name: str) -> dict | None:
     }
 
 
-def fetch_recent(days_back: int = 18) -> list[dict]:
-    """Completed internationals over the recent window, [] on any failure."""
-    end = (date.today() + timedelta(days=1)).strftime("%Y%m%d")
-    start = (date.today() - timedelta(days=days_back)).strftime("%Y%m%d")
+def fetch_recent(days_back: int | None = None) -> list[dict]:
+    """Completed internationals over the recent window, [] on any failure.
+    The window reaches back at least 18 days, and further if results.csv
+    has fallen behind (outage catch-up)."""
+    days_back = _catchup_days(18) if days_back is None else days_back
+    end = date.today() + timedelta(days=1)
+    start = date.today() - timedelta(days=days_back)
     found, seen = [], set()
     for league, name in LEAGUES.items():
-        payload = _fetch(SCOREBOARD_URL.format(league=league, start=start, end=end))
-        if not payload:
+        events = _fetch_window(league, start, end)
+        if not events:
             continue
-        for e in payload.get("events", []):
+        for e in events:
             rec = _parse_event(e, name)
             if rec is None:
                 continue
@@ -198,30 +247,21 @@ def _parse_upcoming(e: dict, league_name: str) -> dict | None:
 
 def fetch_upcoming(days_ahead: int = 500) -> list[dict]:
     """Scheduled internationals over the run-in to the World Cup, [] on any
-    failure. The horizon (~16 months to RWC 2027) is swept in ~120-day chunks
-    because a single long scoreboard request gets truncated by ESPN."""
+    failure. The horizon (~16 months to RWC 2027) is swept
+    month by month (see _fetch_window)."""
     found, seen = [], set()
-    chunk = 120
+    start, end = date.today(), date.today() + timedelta(days=days_ahead)
     for league, name in LEAGUES.items():
         if name == "Rugby World Cup":
             continue          # the tournament simulator owns RWC fixtures
-        offset = 0
-        while offset < days_ahead:
-            start = (date.today() + timedelta(days=offset)).strftime("%Y%m%d")
-            end = (date.today() + timedelta(days=min(offset + chunk, days_ahead))
-                   ).strftime("%Y%m%d")
-            payload = _fetch(SCOREBOARD_URL.format(league=league, start=start, end=end))
-            offset += chunk
-            if not payload:
+        for e in (_fetch_window(league, start, end) or []):
+            rec = _parse_upcoming(e, name)
+            if rec is None:
                 continue
-            for e in payload.get("events", []):
-                rec = _parse_upcoming(e, name)
-                if rec is None:
-                    continue
-                key = (rec["date"], frozenset((rec["home_team"], rec["away_team"])))
-                if key not in seen:
-                    seen.add(key)
-                    found.append(rec)
+            key = (rec["date"], frozenset((rec["home_team"], rec["away_team"])))
+            if key not in seen:
+                seen.add(key)
+                found.append(rec)
     return found
 
 

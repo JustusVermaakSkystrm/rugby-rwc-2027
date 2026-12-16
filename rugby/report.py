@@ -79,6 +79,9 @@ def predict_upcoming(pred: MatchPredictor) -> pd.DataFrame:
     if not UPCOMING_PATH.exists():
         return pd.DataFrame()
     fx = pd.read_csv(UPCOMING_PATH)
+    # The cached file is only rewritten when ESPN returns fixtures, so it can
+    # outlive its matches; never present a past match as upcoming.
+    fx = fx[fx["date"].astype(str) >= date.today().isoformat()]
     if fx.empty:
         return pd.DataFrame()
     fx["neutral"] = fx["neutral"].astype(str).str.lower().isin(

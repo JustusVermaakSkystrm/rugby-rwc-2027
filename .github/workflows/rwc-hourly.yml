@@ -45,7 +45,10 @@ jobs:
           from datetime import date
           UA = "curl/8.7.1"  # keep in sync with rugby/ingest.py + rugby/official.py
           LEAGUES = {"RWC": 164205, "Nations Championship": 17567}
-          d = date.today().strftime("%Y%m%d")
+          # Month form (YYYYMM) — the exact query shape rugby/ingest.py uses. ESPN
+          # 400s the YYYYMMDD-YYYYMMDD range form since ~2026-09; testing only a
+          # single day let that freeze ingestion for 3 months while this stayed green.
+          d = date.today().strftime("%Y%m")
           base = "https://site.api.espn.com/apis/site/v2/sports/rugby/{}/scoreboard?dates=" + d
           bad = []
           for name, lid in LEAGUES.items():
