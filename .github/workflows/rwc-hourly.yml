@@ -20,9 +20,6 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -114,13 +111,20 @@ jobs:
         with:
           path: rugby/outputs/site
 
-      # The run's real work (results, ratings, simulations, report) is already
-      # committed and pushed above. Publishing is best-effort: GitHub's Pages
-      # deployment queue is occasionally slow, so cap the wait and don't fail
-      # the whole heartbeat over a transient publish hiccup — the freshly
-      # committed site publishes on the next healthy deploy.
+  # Deploy runs as its own job: deploy-pages looks the artifact up by name,
+  # and called in the same job ~0.5s after upload it intermittently gets
+  # "No artifacts named github-pages" (seen 2026-12-16). A separate job is
+  # GitHub's documented pattern and avoids the race. It is no longer
+  # continue-on-error, so a failed publish shows as a red run instead of
+  # hiding behind a green one.
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        timeout-minutes: 6
-        continue-on-error: true
